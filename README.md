@@ -1,43 +1,39 @@
 # Learn Kotlin Programming
 
-A beginner-friendly introduction to the **Kotlin** programming language. If you have no programming background, start here — the lessons begin from the very first line of code.
+[![CI](https://github.com/halilozel1903/LearnKotlinProgramming/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/LearnKotlinProgramming/actions/workflows/ci.yml)
+[![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](gradle/libs.versions.toml)
+[![JDK 21](https://img.shields.io/badge/JDK-21-437291)](build.gradle.kts)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The examples use current Kotlin idioms, English comments, and a Gradle build on **Kotlin 2.4.20** (K2 compiler) with **JDK 21**.
+Thirteen commented lessons for people who have never programmed before. They start with the first line of code and end with sets and hash tables. Every lesson is one file that you can run and change.
 
-## Requirements
+## Quick start
 
-- JDK 21 or newer (the Gradle toolchain can download one automatically)
-- No local Gradle install is required; use the wrapper
-
-## Build and test
-
-```bash
-./gradlew compileKotlin
-./gradlew test
-```
-
-## Run the lessons
+You need JDK 21 or newer. The wrapper downloads Gradle 9.9.4 and Kotlin 2.5.0.
 
 ```bash
-./gradlew run                  # Hello World (default)
-./gradlew runHelloWorld
-./gradlew runVariables
-./gradlew runLoops
-./gradlew runFunctions
+git clone https://github.com/halilozel1903/LearnKotlinProgramming.git
+cd LearnKotlinProgramming
+./gradlew -q runTypeConversions
 ```
 
-You can also run any lesson by file name (without `.kt`):
-
-```bash
-./gradlew runLesson -Plesson=Variables
-./gradlew runLesson -Plesson=When
+```text
+number1 = 5411
+number2 = 65
+maybeNumber = null
+intValue = 1
+9.99 as Int = 9
+300 as Byte = 44
+"true" as Boolean = true
+Char with code 65: A
+Code of 'A': 65
 ```
 
-Open the project in IntelliJ IDEA or Android Studio and run the `main()` function in any lesson file.
+`./gradlew -q runLesson -Plesson=TypeConversions` does the same by file name. In IntelliJ IDEA or Android Studio, press the run arrow next to any `main()`.
 
-## Lessons (2026 fundamentals track)
+## Lessons
 
-All lesson sources and Gradle task names use **English** identifiers. Sample output may include Turkish place names or phrases for learners.
+Follow them from top to bottom.
 
 | Lesson | Source | Gradle task | Topics |
 | --- | --- | --- | --- |
@@ -45,7 +41,7 @@ All lesson sources and Gradle task names use **English** identifiers. Sample out
 | Variables | [Variables.kt](src/main/kotlin/Variables.kt) | `runVariables` | `var`, `val`, type inference |
 | Data types | [DataTypes.kt](src/main/kotlin/DataTypes.kt) | `runDataTypes` | Numeric types, `Char`, `String`, `Boolean` |
 | String | [String.kt](src/main/kotlin/String.kt) | `runString` | Concatenation, iteration, `trim`, case, `split` |
-| Type conversions | [TypeConversions.kt](src/main/kotlin/TypeConversions.kt) | `runTypeConversions` | `toInt`, `toIntOrNull`, explicit casts |
+| Type conversions | [TypeConversions.kt](src/main/kotlin/TypeConversions.kt) | `runTypeConversions` | `toInt`, `toIntOrNull`, rounding, overflow, `Char` codes |
 | Loops | [Loops.kt](src/main/kotlin/Loops.kt) | `runLoops` | `while`, `for`, ranges, `break` / `continue`, `repeat` |
 | When | [When.kt](src/main/kotlin/When.kt) | `runWhen` | `when` statement and expression, type checks |
 | Functions | [Functions.kt](src/main/kotlin/Functions.kt) | `runFunctions` | Parameters, defaults, single-expression functions, `vararg` |
@@ -65,11 +61,19 @@ All lesson sources and Gradle task names use **English** identifiers. Sample out
 6. **Multiplatform** — share logic across Android, iOS, server, desktop, and web targets.
 7. **Modern toolchain** — Kotlin 2.x uses the stable K2 compiler by default.
 
+## Tests
+
+```bash
+./gradlew build
+```
+
+[LessonsTest](src/test/kotlin/LessonsTest.kt) runs every lesson and checks what it prints. GitHub Actions does the same for each change.
+
 ## Project layout
 
 ```
 src/main/kotlin/     Lesson sources (one file per topic)
-src/test/kotlin/     Smoke tests for selected lessons
+src/test/kotlin/     A run of every lesson, and unit tests
 gradle/              Version catalog and wrapper
 ```
 
@@ -79,7 +83,7 @@ gradle/              Version catalog and wrapper
 - [Kotlin documentation](https://kotlinlang.org/docs/home.html)
 - [Android Kotlin guides](https://developer.android.com/kotlin)
 - [Kotlin Playground](https://play.kotlinlang.org/)
-- [What's new in Kotlin 2.4.20](https://kotlinlang.org/docs/whatsnew2420.html)
+- [Kotlin releases](https://kotlinlang.org/docs/releases.html)
 
 ## Support
 

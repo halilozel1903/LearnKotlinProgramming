@@ -15,11 +15,11 @@ fun main() {
 
     // Kotlin is designed to be interoperable with Java. The snippet below
     // is roughly what the compiler generates for this file:
-    /**
-     * class HelloWorldKt {
-     *     public static void main(String[] args) {
-     *         System.out.println("Hello, World!");
-     *     }
-     * }
-     */
+    //
+    // public final class HelloWorldKt {
+    //     public static final void main() {
+    //         System.out.println("Hello World!");
+    //         System.out.print("We Love Kotlin");
+    //     }
+    // }
 }

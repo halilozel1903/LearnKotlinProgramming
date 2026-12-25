@@ -26,8 +26,8 @@ fun main() {
         println("Weekday slot: $day")
     }
 
-    // until excludes the end value: 0, 1, 2, 3.
-    for (i in 0 until 4) {
+    // ..< excludes the end value: 0, 1, 2, 3. The older form is 0 until 4.
+    for (i in 0..<4) {
         print("$i ")
     }
     println()

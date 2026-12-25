@@ -33,21 +33,26 @@ fun main() {
     ageList[0] = 45
 
     // indexOf() returns the first match, or -1 if the value is missing.
-    println(ageList.indexOf(45))
+    println("indexOf(45): ${ageList.indexOf(45)}")
+    println("indexOf(12): ${ageList.indexOf(12)}")
 
     ageList.add(45)
 
     // lastIndexOf() returns the last match, or -1 if the value is missing.
-    println(ageList.lastIndexOf(45))
+    println("lastIndexOf(45): ${ageList.lastIndexOf(45)}")
 
-    // remove() deletes the first matching value.
-    ageList.remove(12)
+    println("before removing: $ageList")
 
-    // removeAt() deletes the element at the given index.
-    ageList.removeAt(2)
+    // remove() deletes the first matching value and tells you whether it found one.
+    println("remove(45): ${ageList.remove(45)} -> $ageList")
+    println("remove(12): ${ageList.remove(12)} -> $ageList")
+
+    // removeAt() deletes the element at the given index and returns it.
+    println("removeAt(1): ${ageList.removeAt(1)} -> $ageList")
 
     // clear() removes every element.
     ageList.clear()
+    println("after clear(): $ageList")
 
     // buildList { } is a concise way to create a read-only list with several steps.
     val prepared = buildList {
