@@ -5,9 +5,8 @@ fun main() {
      *
      * toByte(), toShort(), toInt(), toLong(), toFloat(), toDouble()
      *
-     * There is no Boolean conversion.
-     * Number.toChar() was removed; use Char(code) when you need a character
-     * from a Unicode code point.
+     * A number never converts to a Boolean: compare it instead, as in n != 0.
+     * Use Char(code) when you need the character with a given code.
      */
 
     val string1 = "54"
@@ -33,6 +32,16 @@ fun main() {
     val intValue: Int = byteValue.toInt()
     println("intValue = $intValue")
 
-    val codePoint = 65
-    println("Char from code point: ${Char(codePoint)}")
+    // toInt() on a decimal number drops the fraction. It does not round.
+    println("9.99 as Int = ${9.99.toInt()}")
+
+    // A value that does not fit is cut to the lower bits, so check the range first.
+    println("300 as Byte = ${300.toByte()}")
+
+    // toBooleanStrict() accepts only "true" and "false".
+    println("\"true\" as Boolean = ${"true".toBooleanStrict()}")
+
+    val code = 65
+    println("Char with code $code: ${Char(code)}")
+    println("Code of 'A': ${'A'.code}")
 }

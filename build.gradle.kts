@@ -69,3 +69,8 @@ listOf(
 ).forEach { lesson ->
     registerLesson("run$lesson", "${lesson}Kt", "Run the $lesson lesson")
 }
+
+// Turkish letters print correctly on every system.
+tasks.withType<JavaExec>().configureEach {
+    jvmArgs("-Dstdout.encoding=UTF-8")
+}

@@ -17,7 +17,8 @@ fun main() {
 
     println("Turkey -> ${capitals["Turkey"]}")
 
-    // get() with a default avoids null when the key is missing.
+    // A missing key gives null. getOrDefault() gives a value of your choice instead.
+    println("France -> ${capitals["France"]}")
     println("France -> ${capitals.getOrDefault("France", "unknown")}")
 
     for ((country, city) in capitals) {
@@ -30,7 +31,7 @@ fun main() {
     val scores = mutableMapOf<String, Int>()
     scores["Alice"] = 95
     scores["Bob"] = 88
-    scores.put("Carol", 91)
+    scores["Carol"] = 91
 
     scores["Bob"] = 90
     println("Bob's score: ${scores["Bob"]}")
