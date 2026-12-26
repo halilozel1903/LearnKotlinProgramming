@@ -17,17 +17,7 @@ cd LearnKotlinProgramming
 ./gradlew -q runTypeConversions
 ```
 
-```text
-number1 = 5411
-number2 = 65
-maybeNumber = null
-intValue = 1
-9.99 as Int = 9
-300 as Byte = 44
-"true" as Boolean = true
-Char with code 65: A
-Code of 'A': 65
-```
+<img src="docs/screenshots/output.png" width="562" alt="Terminal with the output of ./gradlew -q runTypeConversions">
 
 `./gradlew -q runLesson -Plesson=TypeConversions` does the same by file name. In IntelliJ IDEA or Android Studio, press the run arrow next to any `main()`.
 
